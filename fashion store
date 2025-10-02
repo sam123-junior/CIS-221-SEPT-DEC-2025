@@ -1,0 +1,220 @@
+< html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fashion Store</title>
+  <style>
+    /* ---------- GLOBAL STYLES ---------- */
+    body {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f7f7f7;
+      color: #333;
+    }
+
+    header {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.4em;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      margin-top: 5px;
+      font-size: 1.1em;
+    }
+
+    /* ---------- PRODUCT SHOWCASE ---------- */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .product-card h3 {
+      margin: 10px 0;
+      font-size: 1.1em;
+    }
+
+    .product-card p {
+      font-size: 0.95em;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    /* ---------- SALE OFFERS TABLE ---------- */
+    .sales {
+      background-color: white;
+      margin: 30px auto;
+      padding: 20px;
+      max-width: 1000px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .sales h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border: 1px solid #ccc;
+    }
+
+    th {
+      background-color: #333;
+      color: white;
+    }
+
+    /* ---------- BENEFITS SECTION ---------- */
+    .benefits {
+      background-color: #e9ecef;
+      padding: 30px 15px;
+      text-align: center;
+    }
+
+    .benefits h2 {
+      margin-bottom: 10px;
+    }
+
+    .benefits ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .benefits li {
+      font-size: 1.1em;
+      margin: 8px 0;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 0.9em;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>FASHION STORE</h1>
+    <p>Your Style, Our Passion 👗👞</p>
+  </header>
+
+  <!-- PRODUCT SHOWCASE -->
+  <section class="products">
+    <div class="product-card">
+      <img src="https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg" alt="Casual Outfit">
+      <h3>Casual Outfit</h3>
+      <p>KSh 2,000</p>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg" alt="Elegant Dress">
+      <h3>Elegant Dress</h3>
+      <p>KSh 3,500</p>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg" alt="Men's Suit">
+      <h3>Men's Suit</h3>
+      <p>KSh 6,000</p>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.pexels.com/photos/7679721/pexels-photo-7679721.jpeg" alt="Sneakers">
+      <h3>Trendy Sneakers</h3>
+      <p>KSh 4,000</p>
+    </div>
+  </section>
+
+  <!-- SALE OFFERS -->
+  <section class="sales">
+    <h2>🛍 Upcoming Sale Offers</h2>
+    <table>
+      <tr>
+        <th>Event</th>
+        <th>Date</th>
+        <th>Discount</th>
+        <th>Details</th>
+      </tr>
+      <tr>
+        <td>End of Season Sale</td>
+        <td>Oct 10 – Oct 15</td>
+        <td>Up to 50% OFF</td>
+        <td>Dresses, shoes & suits</td>
+      </tr>
+      <tr>
+        <td>Black Friday</td>
+        <td>Nov 29</td>
+        <td>Flat 40% OFF</td>
+        <td>All categories, limited stock</td>
+      </tr>
+      <tr>
+        <td>Holiday Bonanza</td>
+        <td>Dec 20 – Dec 25</td>
+        <td>Buy 2 Get 1 Free</td>
+        <td>Festive gifting offers</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="benefits">
+    <h2>✨ Why Shop With Us?</h2>
+    <ul>
+      <li>✅ Trendy & High-Quality Fashion</li>
+      <li>🚚 Fast and Reliable Delivery</li>
+      <li>💳 Secure Online Payments</li>
+      <li>👩‍💻 Friendly Customer Support</li>
+      <li>🎁 Exclusive Member Discounts</li>
+    </ul>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 Fashion Store. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
