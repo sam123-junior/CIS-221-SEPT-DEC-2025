@@ -1,0 +1,291 @@
+< html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Store - Inventory Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 8px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            color: #667eea;
+            font-size: 0.9em;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .stat-card .number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .stat-card.revenue {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .stat-card.revenue h3,
+        .stat-card.revenue .number {
+            color: white;
+        }
+
+        .inventory-section {
+            padding: 30px;
+        }
+
+        .inventory-section h2 {
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            color: #333;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .inventory-table {
+            width: 100%;
+            border-collapse: collapse;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .inventory-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .inventory-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85em;
+        }
+
+        .inventory-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .inventory-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+            background: #e7e7ff;
+            color: #667eea;
+        }
+
+        .stock-low { color: #dc3545; font-weight: 600; }
+        .stock-medium { color: #ffc107; font-weight: 600; }
+        .stock-good { color: #28a745; font-weight: 600; }
+        .price { font-weight: 600; color: #28a745; }
+
+        .total-row {
+            background: #f8f9fa;
+            font-weight: bold;
+            font-size: 1.05em;
+        }
+
+        .total-row td {
+            border-top: 3px solid #667eea;
+            padding: 18px 15px;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fashion Store Inventory Dashboard</h1>
+            <p>Stock and Sales Tracking in KSh</p>
+        </header>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Total Bought</h3>
+                <div class="number">340</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Sold</h3>
+                <div class="number">231</div>
+            </div>
+            <div class="stat-card">
+                <h3>In Stock</h3>
+                <div class="number">109</div>
+            </div>
+            <div class="stat-card revenue">
+                <h3>Total Revenue</h3>
+                <div class="number">KSh 655,300</div>
+            </div>
+        </div>
+
+        <div class="inventory-section">
+            <h2>Inventory Report</h2>
+            <table class="inventory-table">
+                <thead>
+                    <tr>
+                        <th>Item Name</th>
+                        <th>Category</th>
+                        <th>Price (KSh)</th>
+                        <th>Bought</th>
+                        <th>Sold</th>
+                        <th>Stock</th>
+                        <th>Revenue (KSh)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Floral Dress</td>
+                        <td><span class="category-badge">Dresses</span></td>
+                        <td class="price">2,500</td>
+                        <td>50</td>
+                        <td>32</td>
+                        <td class="stock-good">18</td>
+                        <td class="price">80,000</td>
+                    </tr>
+                    <tr>
+                        <td>Denim Jacket</td>
+                        <td><span class="category-badge">Jackets</span></td>
+                        <td class="price">3,500</td>
+                        <td>40</td>
+                        <td>25</td>
+                        <td class="stock-medium">15</td>
+                        <td class="price">87,500</td>
+                    </tr>
+                    <tr>
+                        <td>Leather Handbag</td>
+                        <td><span class="category-badge">Accessories</span></td>
+                        <td class="price">4,500</td>
+                        <td>30</td>
+                        <td>18</td>
+                        <td class="stock-medium">12</td>
+                        <td class="price">81,000</td>
+                    </tr>
+                    <tr>
+                        <td>High Heels</td>
+                        <td><span class="category-badge">Shoes</span></td>
+                        <td class="price">3,000</td>
+                        <td>45</td>
+                        <td>30</td>
+                        <td class="stock-medium">15</td>
+                        <td class="price">90,000</td>
+                    </tr>
+                    <tr>
+                        <td>Silk Blouse</td>
+                        <td><span class="category-badge">Tops</span></td>
+                        <td class="price">2,000</td>
+                        <td>50</td>
+                        <td>38</td>
+                        <td class="stock-medium">12</td>
+                        <td class="price">76,000</td>
+                    </tr>
+                    <tr>
+                        <td>Casual Jeans</td>
+                        <td><span class="category-badge">Bottoms</span></td>
+                        <td class="price">2,800</td>
+                        <td>45</td>
+                        <td>32</td>
+                        <td class="stock-medium">13</td>
+                        <td class="price">89,600</td>
+                    </tr>
+                    <tr>
+                        <td>Evening Gown</td>
+                        <td><span class="category-badge">Dresses</span></td>
+                        <td class="price">6,500</td>
+                        <td>25</td>
+                        <td>15</td>
+                        <td class="stock-low">10</td>
+                        <td class="price">97,500</td>
+                    </tr>
+                    <tr>
+                        <td>Sunglasses</td>
+                        <td><span class="category-badge">Accessories</span></td>
+                        <td class="price">1,500</td>
+                        <td>55</td>
+                        <td>41</td>
+                        <td class="stock-medium">14</td>
+                        <td class="price">61,500</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="3">TOTALS</td>
+                        <td>340</td>
+                        <td>231</td>
+                        <td>109</td>
+                        <td class="price">KSh 663,100</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            &copy; 2025 Fashion Store. All rights reserved.
+        </footer>
+    </div>
+</body>
+</html>
